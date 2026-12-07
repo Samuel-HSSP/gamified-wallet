@@ -1,0 +1,363 @@
+:root {
+  --ink: #1f2933;
+  --ink-soft: #52606d;
+  --line: #cbd2d9;
+  --surface: #f5f7fa;
+  --accent: #d33a2c;
+  --credit-bg: #e6f2ea;
+  --credit: #1d6b3a;
+  --debit-bg: #fbebe9;
+  --debit: #a02a1f;
+  --warn-bg: #fdf1d6;
+  --radius: 6px;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+main {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 5rem;
+}
+
+h1,
+h2,
+h3,
+button,
+.button,
+table,
+.site-header,
+.note,
+.tag,
+.balance {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+h1 {
+  margin: 1.5rem 0 0.75rem;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+h2 {
+  margin: 2.5rem 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+}
+
+p {
+  margin: 0.5rem 0;
+}
+
+.lede {
+  max-width: 38rem;
+  color: var(--ink-soft);
+}
+
+code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  word-break: break-all;
+}
+
+a {
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Header */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.brand {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Buttons */
+
+button,
+.button {
+  display: inline-block;
+  padding: 0.55rem 1rem;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button.secondary,
+.button.secondary {
+  background: #fff;
+  color: var(--ink);
+}
+
+button.danger {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+button.small {
+  padding: 0.3rem 0.65rem;
+  font-size: 0.85rem;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+/* Notes */
+
+.note {
+  margin: 0.4rem 0 0;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.note-error {
+  color: var(--debit);
+}
+
+.note-ok {
+  color: var(--credit);
+}
+
+.empty {
+  color: var(--ink-soft);
+}
+
+/* Balance */
+
+.balance {
+  margin: 1rem 0;
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: #fff;
+}
+
+.balance-label {
+  margin: 0;
+  color: var(--line);
+  font-size: 0.95rem;
+}
+
+.balance-value {
+  margin: 0;
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.balance-unit {
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--line);
+}
+
+.balance-id {
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+  color: var(--line);
+}
+
+/* Cards */
+
+.cards,
+.plain {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.card p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.card-stack {
+  display: block;
+}
+
+.card-stack .action {
+  margin-top: 0.75rem;
+}
+
+.action {
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.card-stack .action {
+  text-align: left;
+}
+
+/* Ledger table */
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+th,
+td {
+  padding: 0.5rem 0.6rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+
+td:nth-child(2) {
+  white-space: normal;
+}
+
+th {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.amount-credit {
+  color: var(--credit);
+  font-weight: 700;
+}
+
+.amount-debit {
+  color: var(--debit);
+  font-weight: 700;
+}
+
+.tag {
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 3px;
+  background: var(--warn-bg);
+  font-size: 0.75rem;
+}
+
+/* Home page */
+
+.problems {
+  margin: 0;
+}
+
+.problems div {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.problems dt {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-weight: 700;
+}
+
+.problems dd {
+  margin: 0.15rem 0 0;
+  color: var(--ink-soft);
+}
+
+/* Lab results */
+
+.result {
+  margin-top: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+}
+
+.result-ok {
+  background: var(--credit-bg);
+}
+
+.result-bad {
+  background: var(--debit-bg);
+}
+
+.result-verdict {
+  margin: 0 0 0.25rem;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-weight: 700;
+}
+
+@media (max-width: 34rem) {
+  .card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .action {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  button {
+    transition: opacity 120ms ease;
+  }
+}
